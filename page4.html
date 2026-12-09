@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примеры игр и галерея — Новельки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="./index.html" class="logo-container">
+            <img src="./icon.ico" alt="Логотип" class="site-logo">
+            <span class="logo-text">Новельки</span>
+        </a>
+
+        <input type="checkbox" id="toggle-burger">
+        <label for="toggle-burger" class="burger-button"><span></span></label>
+
+        <nav class="main-navigation">
+            <ul class="nav-menu">
+                <li><a href="./Страница1.html">Главная</a></li>
+                <li><a href="./Страница2.html">Обзор движков</a></li>
+                <li><a href="./Страница3.html">Сравнение</a></li>
+                <li><a href="./Страница 4.html">Примеры игр</a></li>
+                <li><a href="./Страница5.html">Глоссарий и источники</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="side-settings-wrapper" class="side-settings-wrapper">
+        <button type="button" id="settings-tab-btn" class="settings-toggle-tab">⚙️ Настройки</button>
+        <aside class="side-settings-panel" aria-label="Настройки сайта">
+            <span class="side-settings-title">Кастомизация</span>
+
+            <div class="setting-item">
+                <label for="theme-toggle">Тема оформления:</label>
+                <button type="button" id="theme-toggle" class="side-btn">🌙 Тёмная тема</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="accent-select">Цветовой акцент:</label>
+                <select id="accent-select" class="side-select">
+                    <option value="indigo">Спокойный индиго</option>
+                    <option value="sage">Мягкий шалфей</option>
+                    <option value="rose">Пыльная роза</option>
+                    <option value="amber">Тёплый песок</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="font-size-toggle">Размер текста:</label>
+                <button type="button" id="font-size-toggle" class="side-btn">🔠 Шрифт: Обычный</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="btn-draw-trail">След за курсором:</label>
+                <button type="button" id="btn-draw-trail" class="side-btn">🖤 Сердечки: ВЫКЛ</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="heart-symbol-select">Символ следа:</label>
+                <select id="heart-symbol-select" class="side-select">
+                    <option value="🖤">🖤 Чёрное сердце</option>
+                    <option value="🤍">🤍 Белое сердце</option>
+                    <option value="💜">💜 Лавандовое сердце</option>
+                    <option value="✨">✨ Искры</option>
+                </select>
+            </div>
+
+            <button type="button" id="reset-settings-btn" class="side-btn reset-btn">↺ Сбросить всё</button>
+        </aside>
+    </div>
+
+
+    <header class="hero-split">
+        <div>
+            <h1>Примеры игр, созданных на рассматриваемых движках</h1>
+            <p>Известные коммерческие хиты, инди-проекты и интерактивное кино.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-card">
+            <h2>Интерактивная галерея визуальных новелл</h2>
+            <p>Выберите миниатюру ниже, чтобы рассмотреть кадр из игры в увеличенном окне:</p>
+
+            <div class="large-img-frame">
+                <img id="large-img" src="./summer.jpg" alt="Бесконечное лето">
+                <div id="large-img-caption" class="large-caption">Бесконечное лето (Ren’Py)</div>
+            </div>
+
+            <ul id="thumbs-list" class="thumbs-row">
+                <li><a href="./summer.jpg" title="Бесконечное лето (Ren’Py)"><img src="./summer.jpg" alt="Бесконечное лето"></a></li>
+                <li><a href="./dokidoki.jpg" title="Doki Doki Literature Club! (Ren’Py)"><img src="./dokidoki.jpg" alt="DDLC"></a></li>
+                <li><a href="./shtain.jpg" title="Steins;Gate"><img src="./shtain.jpg" alt="Steins;Gate"></a></li>
+                <li><a href="./fate.jpg" title="Fate/stay night"><img src="./fate.jpg" alt="Fate"></a></li>
+                <li><a href="./bunny.jpg" title="Зайчик (Tiny Bunny)"><img src="./bunny.jpg" alt="Зайчик"></a></li>
+            </ul>
+        </section>
+
+        <section class="grid-2-col">
+            <article class="engine-item">
+                <span class="engine-badge">Ren’Py</span>
+                <h3>«Doki Doki Literature Club!» (Team Salvato)</h3>
+                <p>Мировой хит, продемонстрировавший, как на бесплатном движке можно реализовать сложные психологические хоррор-механики с разрушением «четвёртой стены» и работой с файловой системой.</p>
+            </article>
+
+            <article class="engine-item">
+                <span class="engine-badge">Ren’Py</span>
+                <h3>«Бесконечное лето» (Soviet Games)</h3>
+                <p>Самая известная и масштабная отечественная визуальная новелла с разветвлённой системой концовок, авторским саундтреком и активным сообществом модификаций.</p>
+            </article>
+
+            <article class="engine-item">
+                <span class="engine-badge">Visual Novel Maker</span>
+                <h3>«Raging Loop» (Kemco)</h3>
+                <p>Психологический триллер, использующий архитектурные решения данного семейства движков для управления сложной схемой игровых веток и прыжков во времени.</p>
+            </article>
+
+            <article class="engine-item">
+                <span class="engine-badge">TyranoBuilder</span>
+                <h3>«The Letter - Horror Visual Novel» (Yangyang Mobile)</h3>
+                <p>Масштабная графическая новелла в жанре ужасов с механиками Quick Time Events (QTE), озвучкой и анимированными задними планами.</p>
+            </article>
+
+            <article class="engine-item form-full">
+                <span class="engine-badge">Twine</span>
+                <h3>«Depression Quest» и «Чёрное зеркало: Бандерснэтч»</h3>
+                <p><strong>«Depression Quest» (Zoe Quinn)</strong> — интерактивная текстовая история, получившая широкое признание за отражение темы ментального здоровья через текстовые ограничения выбора. Кроме того, интерактивный фильм <strong>«Чёрное зеркало: Бандерснэтч»</strong> от Netflix изначально проектировался сценаристами именно в среде Twine для сведения воедино всех сюжетных разветвлений.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="grid-footer">
+        <div class="footer-col">
+            <h3>О проекте</h3>
+            <p>Курсовой проект по теме «Клиентская часть интернет-ресурса „Обзор движков для разработки визуальных новелл“».</p>
+        </div>
+        <div class="footer-col">
+            <h3>Разделы сайта</h3>
+            <ul class="footer-links">
+                <li><a href="./index.html">Главная</a></li>
+                <li><a href="./engines.html">Обзор движков</a></li>
+                <li><a href="./comparison.html">Сравнительный анализ</a></li>
+                <li><a href="./games.html">Примеры игр</a></li>
+                <li><a href="./glossary.html">Глоссарий и источники</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Рассматриваемое ПО</h3>
+            <ul class="footer-links">
+                <li><a href="./engines.html#renpy">Ren’Py</a></li>
+                <li><a href="./engines.html#vnm">Visual Novel Maker</a></li>
+                <li><a href="./engines.html#tyrano">TyranoBuilder</a></li>
+                <li><a href="./engines.html#twine">Twine</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            Copyright © 2026 Новельки — Все права защищены.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

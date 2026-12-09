@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примеры игр и галерея — Новельки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="./index.html" class="logo-container">
+            <img src="./icon.ico" alt="Логотип" class="site-logo">
+            <span class="logo-text">Новельки</span>
+        </a>
+
+        <input type="checkbox" id="toggle-burger">
+        <label for="toggle-burger" class="burger-button"><span></span></label>
+
+        <nav class="main-navigation">
+            <ul class="nav-menu">
+                <li><a href="./Страница1.html">Главная</a></li>
+                <li><a href="./Страница2.html">Обзор движков</a></li>
+                <li><a href="./Страница3.html">Сравнение</a></li>
+                <li><a href="./Страница 4.html">Примеры игр</a></li>
+                <li><a href="./Страница5.html">Глоссарий и источники</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="side-settings-wrapper" class="side-settings-wrapper">
+        <button type="button" id="settings-tab-btn" class="settings-toggle-tab">⚙️ Настройки</button>
+        <aside class="side-settings-panel" aria-label="Настройки сайта">
+            <span class="side-settings-title">Кастомизация</span>
+
+            <div class="setting-item">
+                <label for="theme-toggle">Тема оформления:</label>
+                <button type="button" id="theme-toggle" class="side-btn">🌙 Тёмная тема</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="accent-select">Цветовой акцент:</label>
+                <select id="accent-select" class="side-select">
+                    <option value="indigo">Спокойный индиго</option>
+                    <option value="sage">Мягкий шалфей</option>
+                    <option value="rose">Пыльная роза</option>
+                    <option value="amber">Тёплый песок</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="font-size-toggle">Размер текста:</label>
+                <button type="button" id="font-size-toggle" class="side-btn">🔠 Шрифт: Обычный</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="btn-draw-trail">След за курсором:</label>
+                <button type="button" id="btn-draw-trail" class="side-btn">🖤 Сердечки: ВЫКЛ</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="heart-symbol-select">Символ следа:</label>
+                <select id="heart-symbol-select" class="side-select">
+                    <option value="🖤">🖤 Чёрное сердце</option>
+                    <option value="🤍">🤍 Белое сердце</option>
+                    <option value="💜">💜 Лавандовое сердце</option>
+                    <option value="✨">✨ Искры</option>
+                </select>
+            </div>
+
+            <button type="button" id="reset-settings-btn" class="side-btn reset-btn">↺ Сбросить всё</button>
+        </aside>
+    </div>
+
+
+    <header class="hero-banner">
+        <h1>Сравнительный анализ и обоснование выбора ПО</h1>
+        <p>Сопоставление сильных и слабых сторон движков и рекомендации по их применению под задачи разработчика.</p>
+    </header>
+
+    <main>
+        <section class="content-card">
+            <h2>Сводная таблица характеристик</h2>
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>Ren’Py</th>
+                            <th>Visual Novel Maker</th>
+                            <th>TyranoBuilder</th>
+                            <th>Twine</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Модель распространения</strong></td>
+                            <td>Бесплатно (Open Source)</td>
+                            <td>Платная лицензия (высокая цена)</td>
+                            <td>Платная лицензия (доступная цена)</td>
+                            <td>Бесплатно (Open Source)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Основной подход</strong></td>
+                            <td>Скрипты + Python</td>
+                            <td>Визуальные блоки + JS API</td>
+                            <td>Drag-and-Drop + TyranoScript</td>
+                            <td>Граф узлов + HTML/CSS/JS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Поддержка Live2D</strong></td>
+                            <td>Да</td>
+                            <td>Да (из коробки)</td>
+                            <td>Да</td>
+                            <td>Нет (требует ручной веб-интеграции)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Требования к ПК</strong></td>
+                            <td>Низкие</td>
+                            <td>Высокие</td>
+                            <td>Низкие</td>
+                            <td>Минимальные (работает в браузере)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Целевая аудитория</strong></td>
+                            <td>Крупные и кастомные проекты</td>
+                            <td>Художники и аниматоры с бюджетом</td>
+                            <td>Новички и участники гейм-джемов</td>
+                            <td>Сценаристы и авторы текстовых квестов</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Выделение плюсов и минусов каждого движка</h2>
+
+            <div class="engine-item">
+                <h3>Ren’Py</h3>
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>Плюсы:</h4>
+                        <ul>
+                            <li>Бесплатный движок с открытым исходным кодом.</li>
+                            <li>Огромное глобальное сообщество.</li>
+                            <li>Неограниченное расширение благодаря Python.</li>
+                            <li>Поддержка Live2D и собственный язык анимации ATL.</li>
+                        </ul>
+                    </div>
+                    <div class="cons-box">
+                        <h4>Минусы:</h4>
+                        <ul>
+                            <li>Отсутствие визуального редактора сцен — координаты задаются в коде вручную.</li>
+                            <li>Для сложных коммерческих проектов нужны базовые знания программирования.</li>
+                            <li>При усложнении логики код становится массивным.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engine-item">
+                <h3>Visual Novel Maker</h3>
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>Плюсы:</h4>
+                        <ul>
+                            <li>Богатая встроенная библиотека графики и звуков.</li>
+                            <li>Поддержка Live2D.</li>
+                            <li>Визуальная система событий подходит новичкам без опыта в коде.</li>
+                        </ul>
+                    </div>
+                    <div class="cons-box">
+                        <h4>Минусы:</h4>
+                        <ul>
+                            <li>Высокая стоимость лицензии.</li>
+                            <li>Требовательность к ресурсам ПК.</li>
+                            <li>Нестандартный UI требует знания JavaScript; встречаются жалобы на баги редактора.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engine-item">
+                <h3>TyranoBuilder</h3>
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>Плюсы:</h4>
+                        <ul>
+                            <li>Интуитивный интерфейс Drag-and-Drop без программирования.</li>
+                            <li>Максимально быстрое создание стандартных сцен.</li>
+                            <li>Стабильная работа на слабых компьютерах и поддержка Live2D.</li>
+                        </ul>
+                    </div>
+                    <div class="cons-box">
+                        <h4>Минусы:</h4>
+                        <ul>
+                            <li>Платный (хотя дешевле Visual Novel Maker).</li>
+                            <li>Сложнее глубоко кастомизировать интерфейс и логику.</li>
+                            <li>При масштабных развилках структура становится громоздкой; нет полноценной сборки под Linux.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engine-item">
+                <h3>Twine</h3>
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>Плюсы:</h4>
+                        <ul>
+                            <li>Бесплатная программа с открытым исходным кодом.</li>
+                            <li>Идеальная наглядность нелинейного сюжета в виде графов.</li>
+                            <li>Компиляция в один лёгкий HTML-файл.</li>
+                        </ul>
+                    </div>
+                    <div class="cons-box">
+                        <h4>Минусы:</h4>
+                        <ul>
+                            <li>Заточен под текст, не подходит для сложных визуальных новелл с анимацией.</li>
+                            <li>Нет встроенной автоматизации для графики и звука (нужны HTML/макросы).</li>
+                            <li>Встроенному редактору не хватает автодополнения; важно делать резервные копии.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Для каких целей лучше использовать каждый инструмент</h2>
+            <div class="grid-2-col">
+                <div class="feature-box">
+                    <h3>Ren’Py</h3>
+                    <p>Для масштабных коммерческих или долгосрочных проектов, где нужны уникальный интерфейс, глубокие механики (RPG, инвентарь, прокачка отношений) и независимость от платных лицензий.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Visual Novel Maker</h3>
+                    <p>Для художников и аниматоров с готовым бюджетом, которые не хотят изучать программирование, но стремятся получить технологичную новеллу с анимацией Live2D.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>TyranoBuilder</h3>
+                    <p>Для новичков, одиночных разработчиков и участия в гейм-джемах (хакатонах), когда нужно собрать рабочий прототип классической новеллы за несколько дней.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Twine</h3>
+                    <p>Для сценаристов и нарративных дизайнеров при создании текстовых квестов, интерактивных книг, а также для чернового проектирования и проверки сложных развилок.</p>
+                </div>
+            </div>
+        </section>
+    </main>   
+</body> 
+<footer class="grid-footer">
+        <div class="footer-col">
+            <h3>О проекте</h3>
+            <p>Курсовой проект по теме «Клиентская часть интернет-ресурса „Обзор движков для разработки визуальных новелл“».</p>
+        </div>
+        <div class="footer-col">
+            <h3>Разделы сайта</h3>
+            <ul class="footer-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="engines.html">Обзор движков</a></li>
+                <li><a href="comparison.html">Сравнительный анализ</a></li>
+                <li><a href="games.html">Примеры игр</a></li>
+                <li><a href="glossary.html">Глоссарий и источники</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Рассматриваемое ПО</h3>
+            <ul class="footer-links">
+                <li><a href="#renpy">Ren’Py</a></li>
+                <li><a href="#vnm">Visual Novel Maker</a></li>
+                <li><a href="#tyrano">TyranoBuilder</a></li>
+                <li><a href="#twine">Twine</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            Copyright © 2026 Новельки — Все права защищены.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

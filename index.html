@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примеры игр и галерея — Новельки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="./index.html" class="logo-container">
+            <img src="./icon.ico" alt="Логотип" class="site-logo">
+            <span class="logo-text">Новельки</span>
+        </a>
+
+        <input type="checkbox" id="toggle-burger">
+        <label for="toggle-burger" class="burger-button"><span></span></label>
+
+        <nav class="main-navigation">
+            <ul class="nav-menu">
+                <li><a href="./index.html">Главная</a></li>
+                <li><a href="./Страница2.html">Обзор движков</a></li>
+                <li><a href="./Страница3.html">Сравнение</a></li>
+                <li><a href="./Страница 4.html">Примеры игр</a></li>
+                <li><a href="./Страница5.html">Глоссарий и источники</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="side-settings-wrapper" class="side-settings-wrapper">
+        <button type="button" id="settings-tab-btn" class="settings-toggle-tab">⚙️ Настройки</button>
+        <aside class="side-settings-panel" aria-label="Настройки сайта">
+            <span class="side-settings-title">Кастомизация</span>
+
+            <div class="setting-item">
+                <label for="theme-toggle">Тема оформления:</label>
+                <button type="button" id="theme-toggle" class="side-btn">🌙 Тёмная тема</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="accent-select">Цветовой акцент:</label>
+                <select id="accent-select" class="side-select">
+                    <option value="indigo">Спокойный индиго</option>
+                    <option value="sage">Мягкий шалфей</option>
+                    <option value="rose">Пыльная роза</option>
+                    <option value="amber">Тёплый песок</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="font-size-toggle">Размер текста:</label>
+                <button type="button" id="font-size-toggle" class="side-btn">🔠 Шрифт: Обычный</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="btn-draw-trail">След за курсором:</label>
+                <button type="button" id="btn-draw-trail" class="side-btn">🖤 Сердечки: ВЫКЛ</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="heart-symbol-select">Символ следа:</label>
+                <select id="heart-symbol-select" class="side-select">
+                    <option value="🖤">🖤 Чёрное сердце</option>
+                    <option value="🤍">🤍 Белое сердце</option>
+                    <option value="💜">💜 Лавандовое сердце</option>
+                    <option value="✨">✨ Искры</option>
+                </select>
+            </div>
+
+            <button type="button" id="reset-settings-btn" class="side-btn reset-btn">↺ Сбросить всё</button>
+        </aside>
+    </div>
+
+
+    <header class="hero-banner">
+        <h1>Обзор движков для разработки визуальных новелл</h1>
+        <p>Аналитический портал по выбору программного обеспечения для создания интерактивных историй: Ren’Py, Visual Novel Maker, TyranoBuilder и Twine.</p>
+    </header>
+
+    <main>
+        <section class="content-card">
+            <h2>Введение и востребованность жанра</h2>
+            <p><strong>Визуальная новелла</strong> — это жанр компьютерных игр, в котором сюжет рассказывается с помощью текста, картинок и музыки. Основа игры — чтение истории и взаимодействие с ней путём выбора вариантов ответов и действий, которые влияют на дальнейшее развитие сюжета. Текст выводится на экран поверх фоновых изображений, меняются портреты персонажей и играет музыка. Существуют также линейные новеллы, не предоставляющие выбора.</p>
+            <p>В наше время данный жанр весьма востребован: существуют проекты с огромной аудиторией (например, «Бесконечное лето» или «Doki Doki Literature Club!») и множество инди-игр. Популярность обусловлена низким порогом вхождения как для игрока, так и для разработчика, который может создать проект без глубоких навыков программирования.</p>
+        </section>
+
+        <section class="content-card">
+            <h2>Ключевые особенности специализированных движков</h2>
+            <p>В отличие от универсальных инструментов вроде Unity Engine или Unreal Engine, узкоспециализированные движки изначально созданы для работы с большими объёмами текста, графикой и ветвлением сюжета:</p>
+            <div class="grid-3-col">
+                <div class="feature-box">
+                    <h3>1. Скриптовые языки</h3>
+                    <p>Использование простых языков разметки (например, Ren'Py Script) или визуальных блоков вместо сложного программного кода. Создание сцены сводится к перечислению диалогов и смене фонов.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>2. Встроенные механики</h3>
+                    <p>«Из коробки» доступны системы сохранения и загрузки в любой момент, история прочитанного текста, пропуск уже виденных фрагментов и автоматический режим чтения.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>3. Ветвление сюжета</h3>
+                    <p>Логика развилок является основой интерфейса, позволяя легко настраивать переменные отношений с персонажами, условия переходов и скрытые концовки.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Интерактивный подборщик движка под ваш проект</h2>
+            <p>Ответьте на три вопроса, чтобы определить оптимальное ПО на основе нашего исследования:</p>
+            <form id="engine-recommender-form" class="contact-form">
+                <div class="form-group">
+                    <label for="rec-goal">Основной формат проекта:</label>
+                    <select id="rec-goal">
+                        <option value="classic">Классическая визуальная новелла / коммерческий релиз</option>
+                        <option value="live2d">Новелла с анимацией Live2D и готовыми ассетами</option>
+                        <option value="jam">Быстрый прототип / участие в гейм-джеме</option>
+                        <option value="text">Текстовый квест / сложный нелинейный сценарий</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rec-coding">Готовность работать с кодом:</label>
+                    <select id="rec-coding">
+                        <option value="no">Без программирования (визуальный редактор)</option>
+                        <option value="yes">Готов писать скрипты / код на Python или JS</option>
+                    </select>
+                </div>
+                <div class="form-group form-full">
+                    <label for="rec-budget">Бюджет на лицензию движка:</label>
+                    <select id="rec-budget">
+                        <option value="free">Бесплатно (Open Source)</option>
+                        <option value="paid">Готов приобрести платную лицензию</option>
+                    </select>
+                </div>
+                <div class="form-full">
+                    <button type="submit" class="js-btn">Подобрать движок</button>
+                </div>
+            </form>
+            <div id="engine-recommender-result" class="result-alert"></div>
+        </section>
+    </main>
+
+    <footer class="grid-footer">
+        <div class="footer-col">
+            <h3>О проекте</h3>
+            <p>Курсовой проект по теме «Клиентская часть интернет-ресурса „Обзор движков для разработки визуальных новелл“».</p>
+        </div>
+        <div class="footer-col">
+            <h3>Разделы сайта</h3>
+            <ul class="footer-links">
+                <li><a href="./index.html">Главная</a></li>
+                <li><a href="./engines.html">Обзор движков</a></li>
+                <li><a href="./comparison.html">Сравнительный анализ</a></li>
+                <li><a href="./games.html">Примеры игр</a></li>
+                <li><a href="./glossary.html">Глоссарий и источники</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Рассматриваемое ПО</h3>
+            <ul class="footer-links">
+                <li><a href="./engines.html#renpy">Ren’Py</a></li>
+                <li><a href="./engines.html#vnm">Visual Novel Maker</a></li>
+                <li><a href="./engines.html#tyrano">TyranoBuilder</a></li>
+                <li><a href="./engines.html#twine">Twine</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            Copyright © 2026 Новельки — Все права защищены.
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
