@@ -24,7 +24,6 @@ body.dark-theme {
     --color-muted: #a6acc7;
     --border-color: #3d435e;
 }
-/* Цветовые акценты (кастомизация) */
 body[data-accent="sage"] {
     --color-primary: #38594c;
     --color-accent: #5e8c7a;
@@ -43,7 +42,6 @@ body[data-accent="amber"] {
     --color-soft-accent: #f0e6d8;
 }
 
-/* Увеличенный шрифт */
 body.large-font p,
 body.large-font li,
 body.large-font td {
@@ -99,10 +97,6 @@ p {
     text-align: justify;
     color: var(--color-text);
 }
-
-/* =========================================================
-   ВЕРХНЯЯ ПАНЕЛЬ
-   ========================================================= */
 .top-bar {
     position: fixed;
     top: 0;
@@ -180,10 +174,6 @@ body.dark-theme .logo-text {
     background: var(--color-primary);
     color: #ffffff;
 }
-
-/* =========================================================
-   БОКОВАЯ ПАНЕЛЬ НАСТРОЕК (СПРАВА СБОКУ)
-   ========================================================= */
 .side-settings-wrapper {
     position: fixed;
     right: 0;
@@ -279,7 +269,6 @@ body.dark-theme .logo-text {
     border-color: var(--color-primary);
 }
 
-/* След сердечек за курсором */
 .cursor-trail-item {
     position: fixed;
     pointer-events: none;
@@ -301,9 +290,6 @@ body.dark-theme .logo-text {
     }
 }
 
-/* =========================================================
-   ШАПКИ И БЛОКИ КОНТЕНТА
-   ========================================================= */
 header.hero-banner {
     background: var(--color-primary);
     color: #ffffff;
@@ -363,6 +349,7 @@ header.hero-split p {
 }
 
 .feature-box {
+    text-align: left;
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-base);
@@ -448,9 +435,6 @@ body.dark-theme .feature-box h3 {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* =========================================================
-   ГАЛЕРЕЯ ИГР
-   ========================================================= */
 .large-img-frame {
     position: relative;
     max-width: 720px;
@@ -512,10 +496,6 @@ body.dark-theme .feature-box h3 {
     height: 100%;
     object-fit: cover;
 }
-
-/* =========================================================
-   ИНТЕРАКТИВНЫЕ ЭЛЕМЕНТЫ И ФОРМЫ
-========================================================= */
 .js-btn {
 padding: 10px 20px;
 background: var(--color-primary);
@@ -591,9 +571,6 @@ border: 1px solid var(--border-color);
 border-radius: 8px;
 font-size: 15px;
 }
-/* =========================================================
-ФУТЕР
-========================================================= */
 .grid-footer {
 background: var(--color-primary);
 color: #e6e8f2;
@@ -639,9 +616,6 @@ text-align: center;
 font-size: 13px;
 color: #b8bed9;
 }
-/* =========================================================
-АДАПТИВНОСТЬ
-========================================================= */
 @media screen and (max-width: 900px) {
 .burger-button {
 display: flex !important;
