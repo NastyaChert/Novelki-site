@@ -1,9 +1,6 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
-    // =========================================================
-    // 1. Автоматическая подсветка активной страницы в меню
-    // =========================================================
     const pathParts = window.location.pathname.split("/");
     const currentFile = pathParts[pathParts.length - 1] || "index.html";
     const navLinks = document.querySelectorAll(".nav-menu a");
