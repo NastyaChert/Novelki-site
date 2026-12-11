@@ -14,10 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
             link.classList.add("active");
         }
     });
-
-    // =========================================================
-    // 2. Открытие и закрытие бокового меню настроек
-    // =========================================================
     const settingsWrapper = document.getElementById("side-settings-wrapper");
     const settingsTabBtn = document.getElementById("settings-tab-btn");
 
@@ -26,10 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
             settingsWrapper.classList.toggle("open");
         });
     }
-
-    // =========================================================
-    // 3. Кастомизация: Тема, Акцент, Размер шрифта, Сердечки
-    // =========================================================
     const themeToggleBtn = document.getElementById("theme-toggle");
     const accentSelect = document.getElementById("accent-select");
     const fontSizeToggleBtn = document.getElementById("font-size-toggle");
@@ -55,7 +47,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Применение сохранённого цветового акцента
     const savedAccent = localStorage.getItem("vn-site-accent") || "indigo";
     document.body.setAttribute("data-accent", savedAccent);
     if (accentSelect) {
@@ -66,7 +57,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Применение размера шрифта
     if (localStorage.getItem("vn-site-font") === "large") {
         document.body.classList.add("large-font");
         if (fontSizeToggleBtn) fontSizeToggleBtn.textContent = "🔠 Шрифт: Крупный";
@@ -81,7 +71,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Настройка следа сердечек за курсором
     function updateTrailButtonUI() {
         if (!btnDrawTrail) return;
         if (isDrawing) {
@@ -128,7 +117,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 1200);
     });
 
-    // Сброс всех настроек кастомизации
     if (resetSettingsBtn) {
         resetSettingsBtn.addEventListener("click", function () {
             localStorage.removeItem("vn-site-theme");
@@ -140,9 +128,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================================
-    // 4. Интерактивный подборщик движка (index.html)
-    // =========================================================
     const engineQuizForm = document.getElementById("engine-recommender-form");
     const engineQuizResult = document.getElementById("engine-recommender-result");
 
@@ -171,9 +156,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================================
-    // 5. Симулятор диалогового окна новеллы (engines.html)
-    // =========================================================
     const btnTypewriter = document.getElementById("btn-anim-typewriter");
     const dialogueBox = document.getElementById("vn-dialogue-box");
 
@@ -202,9 +184,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================================
-    // 6. Галерея кадров из визуальных новелл (games.html)
-    // =========================================================
     const thumbsList = document.getElementById("thumbs-list");
     const largeImg = document.getElementById("large-img");
     const largeImgCaption = document.getElementById("large-img-caption");
@@ -224,9 +203,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================================
-    // 7. Живой поиск по глоссарию терминов (glossary.html)
-    // =========================================================
     const glossarySearch = document.getElementById("glossary-search");
 const glossaryTable = document.getElementById("glossary-table");
 if (glossarySearch && glossaryTable) {
@@ -239,9 +215,7 @@ row.style.display = text.includes(query) ? "" : "none";
 });
 });
 }
-// =========================================================
-// 8. Отправка формы обратной связи (glossary.html)
-// =========================================================
+
 const feedbackForm = document.getElementById("feedback-form");
 const feedbackStatus = document.getElementById("feedback-status");
 if (feedbackForm && feedbackStatus) {
