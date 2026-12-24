@@ -277,12 +277,14 @@ row.style.display = text.includes(query) ? "" : "none";
 
 const feedbackForm = document.getElementById("feedback-form");
 const feedbackStatus = document.getElementById("feedback-status");
+
 if (feedbackForm && feedbackStatus) {
-feedbackForm.addEventListener("submit", function (event) {
-event.preventDefault();
-feedbackStatus.textContent = "✅ Сообщение отправлено! Спасибо за обращение.";
-feedbackStatus.style.display = "block";
-feedbackForm.reset();
-});
+    feedbackForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        feedbackStatus.textContent = "Демонстрационный режим: сообщение успешно прошло проверку и обработано (отправка на сервер не выполняется).";
+        feedbackStatus.style.display = "block";
+
+        feedbackForm.reset();
+    });
 }
-});
