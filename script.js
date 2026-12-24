@@ -1,4 +1,3 @@
-javascript
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -221,4 +220,76 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const btnTypewriter = document.getElementById("btn-anim-typewriter");
     const dialogueBox = document.getElementById("vn-dialogue-box");
-Используйте код с осторожностью.
+
+    if (btnTypewriter && dialogueBox) {
+        const samplePhrase = "«Специализированные движки берут на себя вывод текста, сохранения и ветвление сюжета, позволяя автору сосредоточиться на истории.»";
+        let animId = null;
+
+        btnTypewriter.addEventListener("click", function () {
+            if (animId) cancelAnimationFrame(animId);
+            const start = performance.now();
+            const duration = 2200;
+
+            function step(now) {
+                let progress = (now - start) / duration;
+                if (progress > 1) progress = 1;
+
+                const charsCount = Math.floor(progress * samplePhrase.length);
+                dialogueBox.textContent = samplePhrase.slice(0, charsCount);
+
+                if (progress < 1) {
+                    animId = requestAnimationFrame(step);
+                }
+            }
+
+            animId = requestAnimationFrame(step);
+        });
+    }
+
+    const thumbsList = document.getElementById("thumbs-list");
+    const largeImg = document.getElementById("large-img");
+    const largeImgCaption = document.getElementById("large-img-caption");
+
+    if (thumbsList && largeImg) {
+        thumbsList.addEventListener("click", function (event) {
+            const thumbLink = event.target.closest("a");
+            if (!thumbLink) return;
+
+            event.preventDefault();
+            largeImg.src = thumbLink.getAttribute("href");
+            largeImg.alt = thumbLink.title || "";
+
+            if (largeImgCaption) {
+                largeImgCaption.textContent = thumbLink.title || "";
+            }
+        });
+    }
+
+    const glossarySearch = document.getElementById("glossary-search");
+    const glossaryTable = document.getElementById("glossary-table");
+
+    if (glossarySearch && glossaryTable) {
+        glossarySearch.addEventListener("input", function () {
+            const query = glossarySearch.value.toLowerCase().trim();
+            const rows = glossaryTable.querySelectorAll("tbody tr");
+            rows.forEach(function (row) {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? "" : "none";
+            });
+        });
+    }
+
+    const feedbackForm = document.getElementById("feedback-form");
+    const feedbackStatus = document.getElementById("feedback-status");
+
+    if (feedbackForm && feedbackStatus) {
+        feedbackForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            feedbackStatus.textContent = "Демонстрационный режим: сообщение успешно прошло проверку и обработано (отправка на сервер не выполняется).";
+            feedbackStatus.style.display = "block";
+
+            feedbackForm.reset();
+        });
+    }
+});
