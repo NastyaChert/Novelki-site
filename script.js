@@ -128,33 +128,92 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const engineQuizForm = document.getElementById("engine-recommender-form");
-    const engineQuizResult = document.getElementById("engine-recommender-result");
+    const recommenderForm = document.getElementById("engine-recommender-form");
+const recommenderResult = document.getElementById("engine-recommender-result");
 
-    if (engineQuizForm && engineQuizResult) {
-        engineQuizForm.addEventListener("submit", function (event) {
-            event.preventDefault();
+if (recommenderForm && recommenderResult) {
+    recommenderForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-            const goal = document.getElementById("rec-goal").value;
-            const coding = document.getElementById("rec-coding").value;
-            const budget = document.getElementById("rec-budget").value;
+        const goal = document.getElementById("rec-goal").value;       // "text" | "classic" | "complex"
+        const coding = document.getElementById("rec-coding").value;   // "no" | "basic" | "yes"
+        const budget = document.getElementById("rec-budget").value;   // "free" | "low" | "any"
 
-            let recommendation = "";
+        const scores = {
+            "Ren'Py": 0,
+            "Visual Novel Maker": 0,
+            "TyranoBuilder": 0,
+            "Twine": 0
+        };
 
-            if (goal === "text") {
-                recommendation = "Twine — идеален для нелинейных текстовых квестов, прототипирования графов и экспорта в один HTML-файл.";
-            } else if (budget === "free" || coding === "yes") {
-                recommendation = "Ren'Py — бесплатный движок с открытым исходным кодом и поддержкой Python для масштабных коммерческих и кастомных проектов.";
-            } else if (goal === "live2d") {
-                recommendation = "Visual Novel Maker — лучший выбор при наличии бюджета для работы с Live2D-анимацией и богатой встроенной базой ассетов без программирования.";
-            } else {
-                recommendation = "TyranoBuilder — лёгкий конструктор с интерфейсом Drag-and-Drop, отлично подходящий для быстрого старта, слабых ПК и гейм-джемов.";
-            }
+        if (goal === "text") {
+            scores["Twine"] += 5;
+            scores["Ren'Py"] += 2;
+        } else if (goal === "classic") {
+            scores["TyranoBuilder"] += 4;
+            scores["Ren'Py"] += 4;
+            scores["Visual Novel Maker"] += 3;
+        } else if (goal === "complex") {
+            scores["Ren'Py"] += 5;
+            scores["Visual Novel Maker"] += 5;
+            scores["TyranoBuilder"] += 2;
+        }
 
-            engineQuizResult.textContent = "Рекомендуемый движок: " + recommendation;
-            engineQuizResult.style.display = "block";
-        });
-    }
+        if (coding === "no") {
+            scores["TyranoBuilder"] += 4;
+            scores["Visual Novel Maker"] += 4;
+            scores["Twine"] += 2;
+        } else if (coding === "basic") {
+            scores["Ren'Py"] += 4;
+            scores["TyranoBuilder"] += 3;
+            scores["Twine"] += 3;
+        } else if (coding === "yes") {
+            scores["Ren'Py"] += 5;
+            scores["Twine"] += 4;
+            scores["Visual Novel Maker"] += 3;
+        }
+
+        if (budget === "free") {
+            scores["Ren'Py"] += 5;
+            scores["Twine"] += 5;
+        } else if (budget === "low") {
+            scores["TyranoBuilder"] += 4;
+            scores["Ren'Py"] += 3;
+            scores["Twine"] += 3;
+        } else if (budget === "any") {
+            scores["Visual Novel Maker"] += 4;
+            scores["TyranoBuilder"] += 3;
+            scores["Ren'Py"] += 3;
+        }
+
+        const sortedEngines = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+        const bestEngine = sortedEngines[0][0];
+        const secondEngine = sortedEngines[1][0];
+
+        let conflictNote = "";
+
+        if (budget === "free" && coding === "no" && goal !== "text") {
+            conflictNote = " Выбранные критерии частично противоречат друг другу: среди бесплатных графических движков нет полностью визуального конструктора без кода. Компромиссный выбор: Ren'Py (бесплатный, но требует базовых скриптов) либо TyranoBuilder (без кода, но платный).";
+        } else if (goal === "text" && budget === "any" && coding === "no") {
+            conflictNote = " Для текстового квеста оптимален бесплатный Twine, однако если вам нужен полностью визуальный редактор с готовыми шаблонами, рассмотрите TyranoBuilder.";
+        } else if (goal === "complex" && budget === "low") {
+            conflictNote = " Для сложных проектов с ограниченным бюджетом оптимален бесплатный Ren'Py; платный Visual Novel Maker потребует более высоких затрат на лицензию.";
+        }
+        const descriptions = {
+            "Ren'Py": "Ren'Py — бесплатный Open Source движок с гибкой настройкой интерфейса и поддержкой сложных игровых механик.",
+            "Visual Novel Maker": "Visual Novel Maker — коммерческий инструмент с визуальным редактором сцен и поддержкой Live2D «из коробки».",
+            "TyranoBuilder": "TyranoBuilder — доступный визуальный конструктор Drag-and-Drop для быстрого старта без программирования.",
+            "Twine": "Twine — бесплатный инструмент с графом узлов для нелинейных текстовых квестов и интерактивных книг."
+        };
+
+        recommenderResult.innerHTML =
+            "<strong>Рекомендуемый движок: " + descriptions[bestEngine] + "</strong>" +
+            (conflictNote ? "<br><br><em>Примечание по критериям:</em>" + conflictNote : "") +
+            "<br><small>Альтернативный вариант: " + secondEngine + ".</small>";
+
+        recommenderResult.style.display = "block";
+    });
+}
 
     const btnTypewriter = document.getElementById("btn-anim-typewriter");
     const dialogueBox = document.getElementById("vn-dialogue-box");
